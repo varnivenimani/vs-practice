@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>1st html</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+    }
+    .thank-you {
+      display: none;
+      margin-top: 20px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Contact Form</h2>
+  
+  <form id="contactForm">
+    <label for="name">Name:</label><br />
+    <input type="text" id="name" name="name" required><br /><br />
+
+    <label for="email">Email:</label><br />
+    <input type="email" id="email" name="email" required><br /><br />
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div class="thank-you" id="thankYouMessage">
+    ✅ Thank you for submitting the form!
+  </div>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const thankYou = document.getElementById('thankYouMessage');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // Stop the page from refreshing
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+
+      console.log("Name:", name);
+      console.log("Email:", email);
+
+      // Show thank you message
+      thankYou.style.display = 'block';
+
+      // Optionally, clear the form
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
+
